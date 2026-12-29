@@ -120,6 +120,7 @@
 
 #ifdef _WIN32
 //#define USE_ASPM_CODE
+#include <cstring>
 #include <cmath>
 #endif
 
