@@ -641,7 +641,7 @@ __constant CGU_UINT8 BC6_PARTITIONS[MAX_BC6H_PARTITIONS][MAX_SUBSET_SIZE] = {
      0},
 };
 
-CGU_DWORD get_partition_subset(CGU_INT subset, CGU_INT partI, CGU_INT index)
+CGU_DWORD bc6_get_partition_subset(CGU_INT subset, CGU_INT partI, CGU_INT index)
 {
     if (subset)
         return BC6_PARTITIONS[partI][index];
@@ -684,7 +684,7 @@ void Partition(CGU_INT   shape,
 
     for (i = 0; i < MAX_SUBSET_SIZE; i++)
     {
-        int subset = get_partition_subset(insubset, inpart, i);
+        int subset = bc6_get_partition_subset(insubset, inpart, i);
         for (j = 0; j < dimension; j++)
         {
             subsets[subset][count[subset]][j] = in[i][j];
